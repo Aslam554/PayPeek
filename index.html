@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PayPeek — Estimate your X payout</title>
+<meta name="description" content="Free tool to estimate your X (Twitter) creator payout from verified impressions. Built by Dark Coder.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">Pay<i>Peek</i></div>
+  <div class="live"><span class="dot"></span><span><b id="live">1</b> <span id="liveTxt">here now</span></span></div>
+</header>
+
+<h1>What will X pay you <i>this cycle?</i></h1>
+<p class="sub">Enter your verified impressions from the 14-day pay period and get a quick estimate. Free, no login.</p>
+
+<div class="two">
+  <div><label class="lab" for="imp">Verified impressions</label><input id="imp" type="number" min="0" inputmode="numeric" placeholder="1200000"></div>
+  <div><label class="lab" for="day">Day of period (1–14)</label><input id="day" type="number" min="1" max="14" inputmode="numeric" value="14"></div>
+</div>
+
+<div class="blk">
+  <label class="lab">Rate · $<span id="rv">1.2</span> per 1,000 verified impressions</label>
+  <input id="rate" type="range" min="0.8" max="1.9" step="0.05" value="1.2">
+  <div class="tabs" id="pre"><button data-r="0.8">Min 0.8</button><button data-r="1.2">Avg 1.2</button><button data-r="1.9">Max 1.9</button></div>
+  <div class="note"><b>Formula:</b> Rate = Payout (USD) ÷ Impressions (in K). Example: 1.2M = <b>1,200K</b>, so at rate 1.2 the payout = 1,200 × 1.2 = $1,440.<span id="kv"></span></div>
+</div>
+
+<div class="blk" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+  <div class="tabs" id="cur"><button data-c="USD" class="on">USD $</button><button data-c="INR">INR ₹</button></div>
+  <label class="lab" id="fxbox" hidden style="margin:0">₹ per $ <input id="fx" type="number" value="90" style="width:70px;font-size:14px;display:inline-block"></label>
+</div>
+
+<section class="res">
+  <span class="lab" id="lbl">Estimated payout this period</span>
+  <div class="big" id="out">$0</div>
+  <div class="rng" id="rng">Enter your impressions to begin</div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="pp" id="pp">day 14 of 14</div>
+</section>
+
+<div class="stats">
+  <div><small>Per day</small><span id="s1">—</span></div>
+  <div><small>Full period</small><span id="s2">—</span></div>
+  <div><small>Per month (~2.14 periods)</small><span id="s3">—</span></div>
+</div>
+
+<button class="share" id="shareBtn">Share my estimate as image</button>
+<div id="msg"></div>
+
+<details>
+  <summary>Calibrate with a past payout</summary>
+  <div class="cal">
+    <div><label class="lab" for="cp">Past payout ($)</label><input id="cp" type="number" min="0" placeholder="1440"></div>
+    <div><label class="lab" for="ci">Its impressions</label><input id="ci" type="number" min="0" placeholder="1200000"></div>
+    <button id="cb">Set rate</button>
+  </div>
+</details>
+
+<footer>
+  <p class="by">Built by Dark Coder · <a href="https://x.com/dark_coderz" target="_blank" rel="noopener noreferrer">@dark_coderz</a></p>
+  <p>Rough estimates only, not a guarantee. Real payouts depend on X’s own formula, ad revenue and engagement from verified users.</p>
+</footer>
+</main>
+
+<script src="js/utils.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/share.js"></script>
+<script src="js/live.js"></script>
+</body>
+</html>
